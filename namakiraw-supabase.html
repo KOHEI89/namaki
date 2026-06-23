@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAMAKIRAW — 生木マッチング</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+  :root {
+    --moss:    #3d5a3e;
+    --bark:    #8b6f47;
+    --cream:   #f5f0e8;
+    --charcoal:#2a2a2a;
+    --sand:    #e8dcc8;
+    --sage:    #a8b89a;
+    --white:   #fdfcf9;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 14px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--charcoal);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--cream);
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    font-weight: 300;
+  }
+  .logo span { color: var(--sage); }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--sage);
+    color: var(--sage);
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--sage); color: var(--charcoal); }
+
+  .btn-primary {
+    background: var(--moss);
+    color: var(--cream);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #2e4530; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--sage);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--sage);
+    border-bottom: 1px solid var(--sage);
+    padding-bottom: 2px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-hero {
+    background: var(--moss);
+    color: var(--cream);
+    border: none;
+    padding: 14px 32px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .btn-hero:hover { background: #2e4530; }
+
+  .btn-hero-sub {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid #555;
+    padding: 14px 32px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .btn-hero-sub:hover { border-color: var(--sage); color: var(--sage); }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: var(--sand);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .stat {
+    flex: 1;
+    max-width: 180px;
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid #d5c8b2;
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--moss);
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== SEARCH BAR ===== */
+  .search-section {
+    padding: 32px 24px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--moss);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .search-bar select {
+    border: none;
+    border-right: 1.5px solid var(--moss);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--cream);
+    color: var(--charcoal);
+    cursor: pointer;
+    outline: none;
+    min-width: 120px;
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: var(--white);
+  }
+
+  .search-bar button {
+    background: var(--moss);
+    color: var(--cream);
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .tags {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .tag:hover { border-color: var(--moss); color: var(--moss); }
+
+  /* ===== TABS ===== */
+  .tabs {
+    max-width: 800px;
+    margin: 8px auto 0;
+    padding: 0 24px;
+    display: flex;
+    border-bottom: 1.5px solid var(--sand);
+    gap: 0;
+  }
+
+  .tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1.5px;
+    color: #888;
+    transition: all 0.15s;
+  }
+  .tab.active {
+    border-bottom-color: var(--moss);
+    color: var(--moss);
+    font-weight: 500;
+  }
+
+  /* ===== LISTINGS ===== */
+  .listings {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  .listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .listing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: linear-gradient(135deg, #d4c4a0, #b8a882);
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-species {
+    font-size: 11px;
+    color: var(--moss);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .chip {
+    font-size: 10px;
+    padding: 2px 7px;
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    color: #666;
+  }
+  .chip.fresh { background: #e8f0e8; border-color: var(--sage); color: var(--moss); }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .card-location {
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .card-price {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bark);
+  }
+  .card-price span { font-size: 11px; font-weight: 400; }
+
+  /* ===== POST MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-head {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--sand);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-head h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #888;
+    line-height: 1;
+  }
+
+  .modal-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+    background: var(--white);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { border-color: var(--moss); }
+
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .field-row { display: flex; gap: 12px; }
+  .field-row .field { flex: 1; }
+
+  .modal-foot {
+    padding: 16px 24px 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* ===== DETAIL MODAL ===== */
+  .detail-header {
+    position: relative;
+  }
+  .detail-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #c8b890, #a89060);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+  }
+  .detail-body { padding: 20px 24px; }
+  .detail-species {
+    font-size: 12px; color: var(--moss); font-weight: 500; margin-bottom: 4px;
+  }
+  .detail-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px; font-weight: 400; margin-bottom: 12px;
+  }
+  .detail-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .detail-desc {
+    font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 20px;
+  }
+  .detail-info {
+    background: var(--cream);
+    border-radius: 3px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+  .detail-info dt { color: #888; }
+  .detail-info dd { font-weight: 500; }
+  .detail-price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .detail-price {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px; font-weight: 600; color: var(--bark);
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: #aaa;
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty p { font-size: 13px; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 12px 24px;
+    border-radius: 3px;
+    font-size: 13px;
+    transition: transform 0.3s;
+    z-index: 300;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 480px) {
+    .stats { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid #d5c8b2; max-width: 100%; }
+    .stat:last-child { border-bottom: none; }
+    .listing-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">NAMA<span>KI</span>RAW</div>
+  <div class="header-actions">
+    <button class="btn-outline" id="login-btn" onclick="openModal('login-modal')">ログイン</button>
+    <button class="btn-outline" id="logout-btn" style="display:none;" onclick="doLogout()">ログアウト</button>
+    <button class="btn-primary" onclick="openModal('post-modal')">＋ 出品する</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Green Woodworking Material Exchange</p>
+  <h1>生木を、必要な人のもとへ。<br><em>つくる</em>ための素材を、つなぐ場所。</h1>
+  <p>グリーンウッドワークに使う丸太・生木の出品・譲渡・売買プラットフォーム。都市部でも、良い素材に出会える。</p>
+  <div class="hero-cta">
+    <button class="btn-hero" onclick="scrollToListings()">素材を探す</button>
+    <button class="btn-hero-sub" onclick="openModal('post-modal')">出品する</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-num" id="count-listings">12</span><span class="stat-label">現在の出品数</span></div>
+  <div class="stat"><span class="stat-num">6</span><span class="stat-label">樹種</span></div>
+  <div class="stat"><span class="stat-num">8</span><span class="stat-label">都道府県</span></div>
+  <div class="stat"><span class="stat-num">無料</span><span class="stat-label">登録・掲載</span></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section" id="listings-top">
+  <div class="search-bar">
+    <select id="search-pref">
+      <option value="">全国</option>
+      <option>北海道</option><option>東北</option><option>関東</option>
+      <option>東海</option><option>近畿</option><option>中国・四国</option><option>九州</option>
+    </select>
+    <input id="search-input" type="text" placeholder="樹種・キーワードで検索（例：クリ、サクラ）">
+    <button onclick="doSearch()">検索</button>
+  </div>
+  <div class="tags">
+    <span class="tag" onclick="filterTag('クリ')">🌰 クリ</span>
+    <span class="tag" onclick="filterTag('サクラ')">🌸 サクラ</span>
+    <span class="tag" onclick="filterTag('クルミ')">🌿 クルミ</span>
+    <span class="tag" onclick="filterTag('コナラ')">🍂 コナラ</span>
+    <span class="tag" onclick="filterTag('ケヤキ')">🌳 ケヤキ</span>
+    <span class="tag" onclick="filterTag('無償')">🤝 無償</span>
+    <span class="tag" onclick="filterTag('')">すべて表示</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab(this, 'sell')">譲渡・販売</div>
+  <div class="tab" onclick="switchTab(this, 'want')">求む！（欲しい）</div>
+</div>
+
+<!-- LISTINGS -->
+<div class="listings">
+  <div class="listing-header">
+    <span id="result-count">12件の出品</span>
+    <select style="font-size:12px; border:1px solid #ddd; padding:4px 8px; border-radius:2px; font-family:inherit; color:#555;">
+      <option>新着順</option>
+      <option>価格が安い順</option>
+      <option>近い順</option>
+    </select>
+  </div>
+  <div class="listing-grid" id="listing-grid"></div>
+</div>
+
+<!-- POST MODAL -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>生木を出品する</h2>
+      <button class="modal-close" onclick="closeModal('post-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>タイトル</label>
+        <input type="text" id="post-title" placeholder="例：クリの丸太　直径20cm程度　3本">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>樹種</label>
+          <select id="post-species">
+            <option value="">選択してください</option>
+            <option>クリ</option><option>サクラ</option><option>クルミ</option>
+            <option>コナラ</option><option>ケヤキ</option><option>カエデ</option>
+            <option>その他広葉樹</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>状態</label>
+          <select id="post-state">
+            <option>生木（伐採直後）</option>
+            <option>生木（伐採後1ヶ月以内）</option>
+            <option>半乾燥</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>おおよそのサイズ</label>
+          <input type="text" id="post-size" placeholder="例：直径15〜25cm、長さ60cm">
+        </div>
+        <div class="field">
+          <label>本数・量</label>
+          <input type="text" id="post-qty" placeholder="例：3本">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>都道府県</label>
+          <select id="post-pref">
+            <option>北海道</option><option>青森</option><option>岩手</option>
+            <option>宮城</option><option>秋田</option><option>山形</option>
+            <option>福島</option><option>茨城</option><option>栃木</option>
+            <option>群馬</option><option>埼玉</option><option>千葉</option>
+            <option>東京</option><option>神奈川</option><option>新潟</option>
+            <option>富山</option><option>石川</option><option>福井</option>
+            <option>山梨</option><option>長野</option><option>岐阜</option>
+            <option>静岡</option><option>愛知</option><option>三重</option>
+            <option>滋賀</option><option selected>京都</option><option>大阪</option>
+            <option>兵庫</option><option>奈良</option><option>和歌山</option>
+            <option>鳥取</option><option>島根</option><option>岡山</option>
+            <option>広島</option><option>山口</option><option>徳島</option>
+            <option>香川</option><option>愛媛</option><option>高知</option>
+            <option>福岡</option><option>佐賀</option><option>長崎</option>
+            <option>熊本</option><option>大分</option><option>宮崎</option>
+            <option>鹿児島</option><option>沖縄</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>価格（円）</label>
+          <input type="number" id="post-price" placeholder="0で無償">
+        </div>
+      </div>
+      <div class="field">
+        <label>説明</label>
+        <textarea id="post-desc" placeholder="伐採理由、引き取り条件（自己搬出可・宅配可など）、注意事項など"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" style="color:#666; border-color:#ddd;" onclick="closeModal('post-modal')">キャンセル</button>
+      <button class="btn-primary" onclick="submitPost()">出品する</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="detail-modal-title">詳細</h2>
+      <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+    </div>
+    <div id="detail-modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-outline" style="color:#666; border-color:#ddd;" onclick="closeModal('detail-modal')">閉じる</button>
+      <button class="btn-primary" onclick="showToast('出品者へのメッセージを送りました')">出品者に連絡する</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>ログイン / 新規登録</h2>
+      <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px; color:#888; margin-bottom:4px;">初めての方はそのまま登録できます</p>
+      <div class="field"><label>メールアドレス</label><input type="email" id="login-email" placeholder="your@email.com"></div>
+      <div class="field"><label>パスワード</label><input type="password" id="login-password" placeholder="6文字以上"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" style="color:#666; border-color:#ddd;" onclick="closeModal('login-modal')">キャンセル</button>
+      <button class="btn-primary" onclick="doLogin()">ログイン / 新規登録</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== SUPABASE 設定 =====
+const SUPABASE_URL = 'https://wztoxcydnmauhtwhjmqh.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6dG94Y3lkbm1hdWh0d2hqbXFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMTk1NzQsImV4cCI6MjA5NzY5NTU3NH0.-_FQFVSfFNY8__dLMkD_AK-mWNExP2LP1z1gmZj1QQ0';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const SPECIES_ICON = { 'クリ':'🌰','サクラ':'🌸','クルミ':'🌿','コナラ':'🍂','ケヤキ':'🌳','カエデ':'🍁' };
+
+let currentFilter = '';
+let currentUser = null;
+
+// ===== 認証状態の監視 =====
+sb.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user ?? null;
+  updateAuthUI();
+});
+
+function updateAuthUI() {
+  const loginBtn = document.getElementById('login-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  if (currentUser) {
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'inline-block';
+  } else {
+    loginBtn.style.display = 'inline-block';
+    logoutBtn.style.display = 'none';
+  }
+}
+
+// ===== 出品一覧を取得 =====
+async function fetchListings() {
+  const grid = document.getElementById('listing-grid');
+  grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#aaa;">読み込み中…</div>';
+
+  let query = sb.from('listings').select('*').order('created_at', { ascending: false });
+
+  const q = document.getElementById('search-input').value.trim();
+  if (q) query = query.or(`title.ilike.%${q}%,species.ilike.%${q}%,description.ilike.%${q}%`);
+  if (currentFilter === '無償') query = query.eq('price', 0);
+  else if (currentFilter) query = query.eq('species', currentFilter);
+
+  const { data, error } = await query;
+
+  if (error) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#c00;">データの取得に失敗しました</div>';
+    return;
+  }
+
+  document.getElementById('result-count').textContent = (data?.length ?? 0) + '件の出品';
+  document.getElementById('count-listings').textContent = data?.length ?? 0;
+
+  if (!data || data.length === 0) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <div class="empty-icon">🪵</div>
+      <p>該当する出品が見つかりませんでした。<br>条件を変えて検索してみてください。</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = data.map(l => {
+    const icon = SPECIES_ICON[l.species] || '🪵';
+    const priceLabel = l.price === 0 ? '無償' : '¥' + l.price.toLocaleString();
+    return `
+    <div class="card" onclick='openDetail(${JSON.stringify(l).replace(/'/g, "&#39;")})'>
+      <div class="card-img-placeholder">${icon}</div>
+      <div class="card-body">
+        <div class="card-species">${l.species}</div>
+        <div class="card-title">${l.title}</div>
+        <div class="card-meta">
+          <span class="chip fresh">${(l.state||'').includes('直後') ? '新鮮' : '生木'}</span>
+          <span class="chip">${l.qty || ''}</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-location">📍 ${l.pref || ''}</div>
+          <div class="card-price">${priceLabel}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== 詳細モーダル =====
+function openDetail(listing) {
+  const icon = SPECIES_ICON[listing.species] || '🪵';
+  document.getElementById('detail-modal-title').textContent = listing.species + ' の詳細';
+  document.getElementById('detail-modal-body').innerHTML = `
+    <div class="detail-img-placeholder">${icon}</div>
+    <div class="detail-body">
+      <div class="detail-species">${listing.species}</div>
+      <div class="detail-title">${listing.title}</div>
+      <div class="detail-chips">
+        <span class="chip fresh">${listing.state || ''}</span>
+        <span class="chip">📍 ${listing.pref || ''}</span>
+        <span class="chip">数量: ${listing.qty || ''}</span>
+      </div>
+      <p class="detail-desc">${listing.description || ''}</p>
+      <dl class="detail-info">
+        <dt>サイズ</dt><dd>${listing.size || '未記入'}</dd>
+        <dt>本数・量</dt><dd>${listing.qty || '未記入'}</dd>
+        <dt>状態</dt><dd>${listing.state || '未記入'}</dd>
+        <dt>所在地</dt><dd>${listing.pref || '未記入'}</dd>
+      </dl>
+      <div class="detail-price-row">
+        <span style="font-size:13px; color:#888">価格</span>
+        <span class="detail-price">${listing.price === 0 ? '無償' : '¥' + listing.price.toLocaleString()}</span>
+      </div>
+    </div>`;
+  openModal('detail-modal');
+}
+
+// ===== 出品投稿 =====
+async function submitPost() {
+  if (!currentUser) {
+    showToast('出品にはログインが必要です');
+    openModal('login-modal');
+    return;
+  }
+  const title = document.getElementById('post-title').value.trim();
+  const species = document.getElementById('post-species').value;
+  if (!title || !species) { showToast('タイトルと樹種は必須です'); return; }
+
+  const { error } = await sb.from('listings').insert({
+    title,
+    species,
+    state: document.getElementById('post-state').value,
+    size: document.getElementById('post-size').value || null,
+    qty: document.getElementById('post-qty').value || null,
+    pref: document.getElementById('post-pref').value,
+    price: parseInt(document.getElementById('post-price').value) || 0,
+    description: document.getElementById('post-desc').value || null,
+    user_id: currentUser.id,
+  });
+
+  if (error) { showToast('投稿に失敗しました: ' + error.message); return; }
+
+  closeModal('post-modal');
+  showToast('出品しました！');
+  fetchListings();
+}
+
+// ===== ログイン =====
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    // 未登録なら新規登録を試みる
+    const { error: signUpError } = await sb.auth.signUp({ email, password });
+    if (signUpError) { showToast('エラー: ' + signUpError.message); return; }
+    showToast('確認メールを送りました。メールを確認してください。');
+  } else {
+    showToast('ログインしました！');
+    closeModal('login-modal');
+  }
+}
+
+async function doLogout() {
+  await sb.auth.signOut();
+  showToast('ログアウトしました');
+}
+
+// ===== UI ユーティリティ =====
+function doSearch() { fetchListings(); }
+function filterTag(tag) { currentFilter = tag; document.getElementById('search-input').value = tag === '無償' ? '' : tag; fetchListings(); }
+
+function switchTab(el, tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  fetchListings();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function scrollToListings() {
+  document.getElementById('listings-top').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// 初期ロード
+fetchListings();
+</script>
+</body>
+</html>
